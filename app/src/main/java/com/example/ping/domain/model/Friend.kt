@@ -1,11 +1,17 @@
 package com.example.ping.domain.model
 
-data class Friend(
-    val id: String,             // UUID from Supabase auth
-    val name: String,           // Display name
-    val username: String,       // Unique handle
-    val profilePicUrl: String?, // Avatar photo
-    val isOnline: Boolean,      // True if currently active
-    val lastSeen: Long          // Epoch millis for last activity
-)
+import kotlinx.serialization.Serializable
 
+@Serializable
+data class Friend(
+    val id: String,
+    val name: String,
+    val username: String,
+    val profilePicUrl: String? = null,
+    val isOnline: Boolean = false,
+    val lastSeen: Long = 0L,
+    val bio: String = "",
+    val currentActivity: String? = null,
+    val currentEmoji: String? = null,
+    val isFriend: Boolean = true
+)
