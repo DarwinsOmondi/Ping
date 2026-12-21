@@ -1,16 +1,20 @@
 package com.example.ping.domain.model
 
-import java.time.LocalDateTime
+import kotlinx.serialization.Serializable
 
+@Serializable
 data class Notification(
-    val id: String,                // UUID
-    val userId: String,            // Who the notification is for
-    val type: NotificationType,    // ENUM (e.g., STATUS_POSTED, FRIEND_ONLINE)
-    val message: String,           // Human-readable text
-    val createdAt: LocalDateTime,  // When it happened
-    val isRead: Boolean = false    // Whether the user opened it
+    val id: String,
+    val userId: String,
+    val type: NotificationType,
+    val message: String,
+    val createdAt: Long,
+    val isRead: Boolean = false,
+    val actorName: String? = null,
+    val relatedStatusId: String? = null
 )
 
+@Serializable
 enum class NotificationType {
     STATUS_POSTED,
     FRIEND_ONLINE,
